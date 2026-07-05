@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}N'KA LOU - Accueil{% endblock %}
+
+{% block contenu %}
+<section class="hero" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600');">
+  <div class="hero-content">
+    <h1>Bienvenue sur<br>N'KA LOU</h1>
+    <h2>La référence pour trouver une maison qui vous convient</h2>
+    <a href="{{ url_for('maisons') }}" class="cta">Parcourir les maisons</a>
+  </div>
+</section>
+{% endblock %}

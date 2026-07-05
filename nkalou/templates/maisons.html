@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Maisons disponibles - N'KA LOU{% endblock %}
+
+{% block contenu %}
+<div class="contenu">
+  <h1>Les maisons disponibles</h1>
+
+  {% if maisons|length == 0 %}
+    <p class="etat-vide">Aucune maison publiée pour le moment. Sois le premier à en ajouter une !</p>
+  {% else %}
+    <div class="grille-maisons">
+      {% for maison in maisons %}
+        <div class="carte-maison">
+          {% if maison['photo'] %}
+            <img src="{{ url_for('static', filename='uploads/' + maison['photo']) }}" alt="{{ maison['titre'] }}">
+          {% else %}
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800" alt="{{ maison['titre'] }}">
+          {% endif %}
+          <div class="carte-maison-info">
+            <h3>{{ maison['titre'] }}</h3>
+            <div class="carte-maison-lieu">📍 {{ maison['lieu'] }}</div>
+            <div class="carte-maison-prix">{{ maison['prix'] }} FCFA/mois</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

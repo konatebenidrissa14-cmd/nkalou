@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Connexion - N'KA LOU{% endblock %}
+
+{% block contenu %}
+<section class="page-avec-fond" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600');">
+  <div class="carte-verre">
+    <h2>Connexion</h2>
+    <form method="POST" action="{{ url_for('connexion') }}">
+      <div class="champ">
+        <label for="numero">Numéro :</label>
+        <input type="text" id="numero" name="numero" placeholder="Votre numéro" required>
+      </div>
+      <div class="champ">
+        <label for="mot_de_passe">Mot de passe :</label>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required>
+      </div>
+      <button type="submit" class="btn-plein">Se connecter</button>
+    </form>
+    <a href="{{ url_for('inscription') }}" class="btn-plein btn-violet" style="display:block; text-align:center;">Créer un compte</a>
+  </div>
+</section>
+{% endblock %}

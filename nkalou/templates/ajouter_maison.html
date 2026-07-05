@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titre %}Ajouter une maison - N'KA LOU{% endblock %}
+
+{% block contenu %}
+<div class="formulaire-maison">
+  <h2>🏠 Ajouter une maison</h2>
+  <form method="POST" action="{{ url_for('ajouter_maison') }}" enctype="multipart/form-data">
+    <div class="champ">
+      <label for="titre">Titre de l'annonce :</label>
+      <input type="text" id="titre" name="titre" placeholder="Ex : Villa moderne 4 chambres" required>
+    </div>
+    <div class="champ">
+      <label for="lieu">Lieu :</label>
+      <input type="text" id="lieu" name="lieu" placeholder="Ex : Bobo-Dioulasso, Secteur 12" required>
+    </div>
+    <div class="champ">
+      <label for="prix">Prix (FCFA/mois) :</label>
+      <input type="number" id="prix" name="prix" placeholder="Ex : 150000" required>
+    </div>
+    <div class="champ">
+      <label for="chambres">Nombre de chambres :</label>
+      <select id="chambres" name="chambres">
+        <option value="">-- Choisir --</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5+">5 et plus</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="description">Description :</label>
+      <textarea id="description" name="description" placeholder="Décris la maison : superficie, équipements, quartier..."></textarea>
+    </div>
+    <div class="champ">
+      <label>Photos :</label>
+      <label for="photo" class="zone-photo" style="display:block;">
+        📷<br>Clique pour ajouter une photo
+      </label>
+      <input type="file" id="photo" name="photo" accept="image/*" style="display:none;">
+    </div>
+    <button type="submit" class="btn-publier">Publier l'annonce</button>
+  </form>
+</div>
+
+<script>
+  const input = document.getElementById('photo');
+  const zone = document.querySelector('.zone-photo');
+  input.addEventListener('change', () => {
+    if (input.files.length > 0) {
+      zone.innerHTML = "✅ " + input.files[0].name;
+    }
+  });
+</script>
+{% endblock %}

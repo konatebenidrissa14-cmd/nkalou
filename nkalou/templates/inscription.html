@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titre %}Inscription - N'KA LOU{% endblock %}
+
+{% block contenu %}
+<section class="page-avec-fond" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600');">
+  <div class="carte-verre">
+    <h2>Inscription</h2>
+    <form method="POST" action="{{ url_for('inscription') }}">
+      <div class="champ">
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" placeholder="Votre Nom" required>
+      </div>
+      <div class="champ">
+        <label for="prenom">Prénom(s) :</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre Prénom(s)" required>
+      </div>
+      <div class="champ">
+        <label for="numero">Numéro :</label>
+        <input type="text" id="numero" name="numero" placeholder="Votre numéro" required>
+      </div>
+      <div class="champ">
+        <label for="mot_de_passe">Mot de passe :</label>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required>
+      </div>
+      <div class="champ">
+        <label for="confirmation">Confirmer mot de passe :</label>
+        <input type="password" id="confirmation" name="confirmation" placeholder="Votre mot de passe" required>
+      </div>
+      <button type="submit" class="btn-plein btn-violet">Créer</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
